@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic RAG Financial Guidance Assistant</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+  <div id="app" class="container">
+    <header class="page-header">
+      <h1>Financial Guidance Assistant</h1>
+      <p class="subtitle">
+        A web-based dashboard and conversational AI prototype for personal financial guidance.
+      </p>
+    </header>
+
+    <main class="grid-layout">
+      <!-- Left side: dashboard + transaction input -->
+      <section class="panel">
+        <h2>Transaction Input</h2>
+
+        <form @submit.prevent="addTransaction" class="form">
+          <div class="form-group">
+            <label for="amount">Amount</label>
+            <input id="amount" v-model.number="newTransaction.amount" type="number" step="0.01" required />
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <input id="category" v-model="newTransaction.category" type="text" placeholder="e.g. Food, Salary" required />
+          </div>
+
+          <div class="form-group">
+            <label for="type">Type</label>
+            <select id="type" v-model="newTransaction.type" required>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </div>
+
+          <button type="submit">Add Transaction</button>
+        </form>
+
+        <hr />
+
+        <h2>Dashboard Summary</h2>
+
+        <div class="summary-cards">
+          <div class="card">
+            <h3>Total Income</h3>
+            <p>{{ formatCurrency(totalIncome) }}</p>
+          </div>
+          <div class="card">
+            <h3>Total Expenses</h3>
+            <p>{{ formatCurrency(totalExpenses) }}</p>
+          </div>
+          <div class="card">
+            <h3>Remaining Balance</h3>
+            <p>{{ formatCurrency(balance) }}</p>
+          </div>
+        </div>
+
+        <h3>Category Totals</h3>
+        <ul class="category-list">
+          <li v-for="(value, category) in categoryTotals" :key="category">
+            <strong>{{ category }}</strong>: {{ formatCurrency(value) }}
+          </li>
+        </ul>
+
+        <h3>Transactions</h3>
+        <ul class="transaction-list">
+          <li v-for="(txn, index) in transactions" :key="index">
+            {{ txn.type.toUpperCase() }} - {{ txn.category }} - {{ formatCurrency(txn.amount) }}
+          </li>
+        </ul>
+      </section>
+
+      <!-- Right side: chat -->
+      <section class="panel">
+      <h2>Chat Assistant</h2>
+
+       <div class="form-group">
+         <label for="mode">Response Mode</label>
+         <select id="mode" v-model="mode">
+         <option value="baseline">Baseline RAG</option>
+         <option value="agentic">Agentic RAG</option>
+         </select>
+       </div>
+
+        <div class="chat-box">
+          <div v-for="(msg, index) in chatMessages" :key="index" class="chat-message" :class="msg.role">
+            <strong>{{ msg.role === 'user' ? 'You' : 'Assistant' }}:</strong>
+            <p>{{ msg.text }}</p>
+          </div>
+        </div>
+
+        <form @submit.prevent="sendMessage" class="chat-form">
+          <input
+            v-model="userQuestion"
+            type="text"
+            placeholder="Ask a financial question..."
+            required
+          />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

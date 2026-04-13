@@ -1,0 +1,10 @@
+question,grounding_baseline,grounding_agentic,clarity_baseline,clarity_agentic,completeness_baseline,completeness_agentic,usefulness_baseline,usefulness_agentic,notes
+What is the 50/30/20 budgeting rule?,3,3,3,2,2,3,3,2,Baseline clearer and more concise; agentic more complete but slightly verbose
+What is an emergency fund?,3,2,3,2,3,2,3,2,Baseline stronger; agentic drifts from definition toward advice on building the fund
+What is the difference between saving and spending?,3,2,3,1,2,2,3,2,Baseline more focused; agentic over-expands and becomes less clear
+Why is tracking expenses important for managing money well?,3,3,3,3,2,3,3,3,Agentic adds slightly more explanation while staying grounded
+How can savings goals help someone stay on track financially?,3,3,3,3,2,3,2,3,Agentic improves completeness and usefulness for an explanatory question
+Why can a budgeting rule be helpful for someone who wants better control over spending?,2,2,2,3,2,3,2,3,Agentic answer is more developed and helpful, though critique formatting is inconsistent
+What are some simple ways to reduce unnecessary spending?,3,2,3,2,2,3,3,2,Baseline cleaner; agentic adds detail but becomes less tightly grounded
+How can someone start building an emergency fund?,2,2,3,3,3,2,3,2,Baseline gives more complete practical steps; agentic is acceptable but less complete
+What should a person focus on first when trying to improve their financial habits?,2,2,3,3,2,2,2,2,Both are acceptable; neither is especially strong, though agentic is slightly more polished
